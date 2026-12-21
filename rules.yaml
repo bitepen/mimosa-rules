@@ -1,0 +1,136 @@
+# 规则集声明清单
+# source 前缀说明：
+#   v2fly:xxx        -> 从 v2fly/domain-list-community/data 提取（自动展开 include）
+#   meta_geoip:xxx   -> 从 MetaCubeX/meta-rules-dat/geo/geoip 提取
+#   meta_geolite:xxx -> 从 MetaCubeX/meta-rules-dat/geo-lite/geoip 提取
+#   meta_asn:xxx     -> 从 MetaCubeX/meta-rules-dat/asn 提取
+#   url:https://...  -> 直接下载纯文本规则列表
+
+rules:
+  # --- 基础与广告 ---
+  CN_域:
+    type: domain
+    sources: ["v2fly:cn"]
+  CN_IP:
+    type: ipcidr
+    sources: ["meta_geoip:cn"]
+
+  No-ads-all:
+    type: domain
+    sources: ["url:https://anti-ad.net/domains.txt"]
+
+  Private_域:
+    type: domain
+    sources: ["v2fly:private"]
+  Private_IP:
+    type: ipcidr
+    sources: ["meta_geoip:private"]
+
+  WebRTC:
+    type: raw
+    filename: WebRTC.list
+    sources: ["url:https://cdn.jsdelivr.net/gh/GitMetaio/Surfing@rm/Home/rules/WebRTC.list"]
+
+  # --- 国内常用 ---
+  XiaoHongShu:
+    type: domain
+    sources: ["v2fly:xiaohongshu"]
+
+  DouYin:
+    type: domain
+    sources: ["v2fly:douyin"]
+
+  BiliBili:
+    type: domain
+    sources: ["v2fly:bilibili"]
+  BiliBili_IP:
+    type: ipcidr
+    sources: ["meta_geolite:bilibili"]
+
+  DeepSeek:
+    type: domain
+    sources: ["v2fly:deepseek"]
+
+  # --- 流媒体与社交 ---
+  Steam:
+    type: domain
+    sources: ["v2fly:steam"]
+
+  TikTok:
+    type: domain
+    sources: ["v2fly:tiktok"]
+
+  Spotify:
+    type: domain
+    sources: ["v2fly:spotify"]
+
+  Meta:
+    type: domain
+    sources: ["v2fly:facebook", "v2fly:instagram", "v2fly:whatsapp", "v2fly:threads"]
+  Meta_IP:
+    type: ipcidr
+    sources: ["meta_geoip:facebook"]
+
+  Telegram:
+    type: domain
+    sources: ["v2fly:telegram"]
+  Telegram_IP:
+    type: ipcidr
+    sources: ["meta_geoip:telegram"]
+
+  YouTube:
+    type: domain
+    sources: ["v2fly:youtube"]
+
+  Reddit:
+    type: domain
+    sources: ["v2fly:reddit"]
+
+  Twitter:
+    type: domain
+    sources: ["v2fly:twitter"]
+  Twitter_IP:
+    type: ipcidr
+    sources: ["meta_geoip:twitter"]
+
+  # --- 科技大厂与工具 ---
+  Google:
+    type: domain
+    sources: ["v2fly:google"]
+  Google_IP:
+    type: ipcidr
+    sources: ["meta_geoip:google"]
+
+  GoogleFCM:
+    type: domain
+    sources: ["v2fly:googlefcm"]
+  GoogleFCM_IP:
+    type: ipcidr
+    sources: [] # 由 patches/add/GoogleFCM_IP.txt 提供精准保底
+
+  Microsoft:
+    type: domain
+    sources: ["v2fly:microsoft"]
+
+  Apple:
+    type: domain
+    sources: ["v2fly:apple"]
+  Apple_IP:
+    type: ipcidr
+    sources: ["meta_geolite:apple"]
+
+  AppleMusic:
+    type: domain
+    sources: ["v2fly:apple-music"]
+
+  OpenAI:
+    type: domain
+    sources: ["v2fly:openai"]
+
+  GitHub:
+    type: domain
+    sources: ["v2fly:github"]
+
+  Wikipedia:
+    type: domain
+    sources: ["v2fly:wikimedia"]

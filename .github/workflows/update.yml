@@ -1,0 +1,54 @@
+name: Build Mihomo Rulesets
+
+on:
+  schedule:
+    # 每天北京时间凌晨 04:00 (UTC 20:00) 自动更新
+    - cron: "0 20 * * *"
+  workflow_dispatch: # 允许在网页端随时手动点击运行
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Clone upstream repositories
+        run: |
+          mkdir -p upstream
+          git clone --depth 1 https://github.com/v2fly/domain-list-community.git upstream/domain-list-community
+          git clone --depth 1 -b meta https://github.com/MetaCubeX/meta-rules-dat.git upstream/meta-rules-dat
+
+      - name: Download latest Mihomo binary
+        run: |
+          VERSION=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "Downloading mihomo ${VERSION}..."
+          curl -L -o mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/${VERSION}/mihomo-linux-amd64-${VERSION}.gz"
+          gunzip mihomo.gz
+          chmod +x mihomo
+
+      - name: Build .list and .mrs rulesets
+        run: python build.py --mihomo ./mihomo
+
+      - name: Push dist to release branch
+        run: |
+          cd dist
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b release
+          git add .
+          git commit -m "Auto update rulesets $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push -f origin release

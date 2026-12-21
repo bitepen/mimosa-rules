@@ -1,0 +1,2 @@
+# 放在这里的域名会从 No-ads-all 中自动剔除
+# 示例：+.example.com
