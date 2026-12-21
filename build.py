@@ -118,7 +118,8 @@ def main():
         # raw 类型（如 WebRTC.list）直接原样保存
         if rule_type == "raw":
             filename = cfg.get("filename", f"{name}.list")
-            content = "\n".join(fetch_url_lines(sources[0], "raw"))
+            raw_url = sources[0][len("url:"):] if sources[0].startswith("url:") else sources[0]
+            content = "\n".join(fetch_url_lines(raw_url, "raw"))
             out_path = DIST_DIR / filename
             out_path.write_text(content, encoding="utf-8")
             line_count = len([l for l in content.splitlines() if l.strip()])
