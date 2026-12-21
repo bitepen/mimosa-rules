@@ -1,4 +1,4 @@
-name: Build Mihomo Rulesets
+name: Build Mimosa Rulesets
 
 on:
   schedule:
